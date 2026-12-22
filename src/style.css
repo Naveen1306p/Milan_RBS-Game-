@@ -1,0 +1,90 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Nunito:wght@700;800;900&display=swap');
+
+:root {
+  color-scheme: dark;
+  font-family: 'DM Sans', sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #101f36;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  min-width: 320px;
+  min-height: 480px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(80, 148, 183, .28), transparent 56%),
+    linear-gradient(145deg, #182f4b, #101b31 72%);
+}
+
+#game-shell {
+  position: relative;
+  width: min(100vw, 56.25vh);
+  height: min(100vh, 177.78vw);
+  min-width: 320px;
+  min-height: 480px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #8bdaf6;
+  box-shadow: 0 30px 100px rgba(0, 0, 0, .34), 0 0 0 1px rgba(255,255,255,.12);
+}
+
+#game, #game canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.brand-mark {
+  position: absolute;
+  z-index: 2;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  left: 0;
+  width: 100%;
+  color: rgba(32, 71, 84, .45);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .18em;
+  text-align: center;
+  pointer-events: none;
+}
+
+.brand-mark span {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin: 0 6px 1px 0;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.screen-reader-copy {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+@media (max-aspect-ratio: 9/16) {
+  #game-shell { width: 100vw; height: 100vh; }
+  .brand-mark { display: none; }
+}
+
+@media (min-aspect-ratio: 9/16) and (max-width: 700px) {
+  #game-shell { width: min(100vw, 56.25vh); height: min(100vh, 177.78vw); }
+}
